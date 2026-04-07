@@ -196,4 +196,4 @@ Extend `lib/calendar-utils.ts` with a holiday checker function and update `DayCe
 
 ## License
 
-Created with v0.app
+Created with SOURAV KUMAR

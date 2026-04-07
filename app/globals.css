@@ -1,0 +1,119 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: oklch(0.12 0.02 250);
+  --foreground: oklch(0.98 0.01 250);
+  --card: oklch(0.16 0.03 250 / 0.8);
+  --card-foreground: oklch(0.98 0.01 250);
+  --popover: oklch(0.14 0.03 250);
+  --popover-foreground: oklch(0.98 0.01 250);
+  --primary: oklch(0.65 0.25 260); /* Vibrant Electric Blue */
+  --primary-foreground: oklch(0.98 0.01 250);
+  --secondary: oklch(0.25 0.05 250);
+  --secondary-foreground: oklch(0.9 0.02 250);
+  --muted: oklch(0.2 0.04 250);
+  --muted-foreground: oklch(0.7 0.02 250);
+  --accent: oklch(0.75 0.2 180); /* Cyan accent */
+  --accent-foreground: oklch(0.1 0.02 250);
+  --destructive: oklch(0.6 0.2 20);
+  --destructive-foreground: oklch(0.98 0.01 250);
+  --border: oklch(0.25 0.05 250);
+  --input: oklch(0.2 0.04 250);
+  --ring: oklch(0.65 0.25 260);
+  --radius: 1rem;
+  
+  /* Glassmorphism primitives */
+  --glass-blur: 12px;
+  --glass-opacity: 0.1;
+  --glass-border: oklch(1 0 0 / 0.1);
+}
+
+.dark {
+  /* Dark mode is the default for this premium theme, but we can refine it */
+  --background: oklch(0.08 0.02 250);
+  --card: oklch(0.12 0.03 250 / 0.7);
+}
+
+@theme inline {
+  --font-sans: 'Inter', 'Outfit', sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 0.5rem);
+  --radius-md: calc(var(--radius) - 0.25rem);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 0.5rem);
+
+  --animate-gradient: gradient 8s ease infinite;
+
+  @keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground selection:bg-primary/30 selection:text-primary antialiased;
+    position: relative;
+    min-height: 100vh;
+  }
+  
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url('/hero-image.jpg');
+    background-size: cover;
+    background-position: center;
+    filter: blur(40px) brightness(0.3);
+    z-index: -2;
+    transform: scale(1.1);
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(at 0% 0%, oklch(0.2 0.15 260 / 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, oklch(0.3 0.2 180 / 0.1) 0px, transparent 50%);
+    z-index: -1;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-card backdrop-blur-[var(--glass-blur)] border border-[var(--glass-border)] shadow-2xl;
+  }
+  
+  .glass-interactive {
+    @apply transition-all duration-300 hover:bg-white/[0.05] active:scale-[0.99];
+  }
+  
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_auto] animate-gradient;
+  }
+}
